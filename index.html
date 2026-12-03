@@ -195,7 +195,7 @@
 </div>
 </header>
 <div class="story-body">
-<nav class="story-nav" aria-label="案例章節"><a href="#octave-s1">專案背景</a><a href="#octave-s2">問題</a><a href="#octave-s3">目標</a><a href="#octave-s4">設計過程</a><a class="is-sub" href="#octave-p1">製作節奏</a><a class="is-sub" href="#octave-p2">原理架構</a><a class="is-sub" href="#octave-p3">角色系統</a><a class="is-sub" href="#octave-p4">會議系統</a><a class="is-sub" href="#octave-p5">互動系統</a><a class="is-sub" href="#octave-p6">信箱系統</a><a class="is-sub" href="#octave-p7">回憶系統</a><a class="is-sub" href="#octave-p8">提示詞結構</a><a class="is-sub" href="#octave-p9">運行規則</a><a class="is-sub" href="#octave-p10">品質關卡</a><a href="#octave-s5">設計交付</a><a class="is-sub" href="#octave-d1">宣傳影片</a><a class="is-sub" href="#octave-d2">示範會議</a><a class="is-sub" href="#octave-d3">劇情篇章</a><a href="#octave-s6">內測與迭代</a></nav>
+<nav class="story-nav" aria-label="案例章節"><a href="#octave-s1">專案背景</a><a href="#octave-s2">問題</a><a href="#octave-s3">目標</a><a href="#octave-s4">設計過程</a><a class="is-sub" href="#octave-p1">製作流程</a><a class="is-sub" href="#octave-p2">原理架構</a><a class="is-sub" href="#octave-p3">角色系統</a><a class="is-sub" href="#octave-p4">會議系統</a><a class="is-sub" href="#octave-p5">互動系統</a><a class="is-sub" href="#octave-p6">信箱系統</a><a class="is-sub" href="#octave-p7">回憶系統</a><a class="is-sub" href="#octave-p8">開場導覽</a><a class="is-sub" href="#octave-p9">提示詞結構</a><a class="is-sub" href="#octave-p10">運行規則</a><a class="is-sub" href="#octave-p11">品質關卡</a><a href="#octave-s5">設計交付</a><a class="is-sub" href="#octave-d1">宣傳影片</a><a class="is-sub" href="#octave-d2">示範會議</a><a class="is-sub" href="#octave-d3">劇情篇章</a><a href="#octave-s6">內測與迭代</a></nav>
 <div class="story-content">
 <section class="story-section" id="octave-s1"><h3>專案背景</h3>
 <p class="story-lead">做決定時，我們常只聽得到腦中最大聲的那個想法。</p>
@@ -214,9 +214,9 @@
 <ol class="story-points"><li>每位分身有固定職責，觀點不重複。</li><li>每場會議都收斂成方案與下一步。</li><li>每一次 AI 輸出都能被檢查、測試與修正。</li></ol>
 </section>
 <section class="story-section" id="octave-s4"><h3>設計過程</h3>
-<p class="story-lead">我先排好製作節奏、研究 multi-agent 的架構，再依面板的五個分頁設計五個系統：角色、會議、互動、信箱與回憶；最後寫好提示詞結構與運行規則，並加上品質關卡。</p>
+<p class="story-lead">我先排好製作流程、研究 multi-agent 的架構，再依面板的五個分頁設計五個系統：角色、會議、互動、信箱與回憶；接著設計新玩家的開場與導覽，最後寫好提示詞結構與運行規則，並加上品質關卡。</p>
 
-<h4 id="octave-p1"><span>01</span>製作節奏：每一版先寫規則，再改程式</h4>
+<h4 id="octave-p1"><span>01</span>製作流程：每一版先寫規則，再改程式</h4>
 <p>每次發布前，我先把規則寫成文件、檢查有沒有互相衝突，確認後才改程式。製作順序是：先研究原理，再依面板的五個分頁設計五個系統，接著做出 3D 原型、寫規則、加上品質關卡，最後開放內測。</p>
 <ol class="story-steps">
 <li><i>1</i><b>分析 AI multi-agent 原理<small>研究・11/21</small></b><p>整理 AI multi-agent system 的研究：agent 怎麼定義、怎麼用對話分工，再決定八位分身與會議要怎麼對應。</p></li>
@@ -349,7 +349,17 @@
 <li><b>明信片。</b>分身請假去旅行時寄回來的明信片，保留最新 15 張。</li>
 <li><b>備份。</b>開啟雲端同步，或下載一組備援代碼，換裝置也能把辦公室帶走。</li>
 </ol>
-<h4 id="octave-p8"><span>08</span>提示詞結構：同樣的資料，固定的位置</h4>
+<h4 id="octave-p8"><span>08</span>開場與導覽：第一次走進辦公室</h4>
+<figure class="story-figure is-four"><img src="assets/images-octave-onboard-name.webp" alt="「第一次見面」歡迎卡：輸入名字，辦公室、成員頁和大家說的話都會用這個名字" width="400" height="384" loading="lazy"><img src="assets/images-octave-onboard-coffee.webp" alt="開場劇情：Sienna 把剛泡好的拿鐵端給你，你說「謝謝 Sienna！好香～」" width="400" height="384" loading="lazy"><img src="assets/images-octave-onboard-tour.webp" alt="新手導覽第 1 步：Neo 介紹八個分身就是八種思考方式，每一步都能跳過" width="400" height="384" loading="lazy"><img src="assets/images-octave-onboard-card.webp" alt="導覽結束後 Neo 的私訊：先問你三個小問題，幫你把名片寫起來" width="400" height="384" loading="lazy"></figure>
+<p>新玩家第一次打開辦公室，會依序經過四步（下圖依序）：</p>
+<ol class="story-points">
+<li><b>取名字。</b>歡迎卡請你輸入名字，辦公室的名稱、你的成員頁和大家說的話都會用這個名字。</li>
+<li><b>開場劇情。</b>你走進辦公室跟大家說早安，Sienna 被你叫醒，泡一杯拿鐵端給坐在沙發上的你。播完之前，畫面不會被點擊或其他劇情打斷。</li>
+<li><b>新手導覽。</b>Neo 帶你走 10 步：操作手勢、成員與名片，再依序介紹會議、互動、信箱、回憶和小工具；每一步都能跳過。</li>
+<li><b>寫名片。</b>導覽和晨報結束後，如果你的名片還是空白，Neo 會私訊問你三個小問題，幫你整理成名片草稿，分身們就能更懂你。</li>
+</ol>
+<p class="is-group">導覽的順序就是前面的五個系統。不過內測時，「上手」仍是最多人卡住的地方，所以下一版改成功能逐步解鎖（見內測與迭代）。</p>
+<h4 id="octave-p9"><span>09</span>提示詞結構：同樣的資料，固定的位置</h4>
 <p>每次呼叫 AI 的內容，都由下面七個區塊依序組成。我依「資料從哪裡來、多久會變」來分：越穩定的越前面（人設卡每位分身固定），每場會議才變的放中間，每一步都不同的任務與回傳格式放最後。</p>
 <p>區塊不是讓 AI 自己判斷，而是程式照來源自動放：你回答主持人的問題、或在會議中插的話，一定進第 4 塊「你的補充」；Sienna 歸檔的舊會議一定進第 5 塊。所以輸出出錯時能對症檢查：分析沒用上你的回答，就看第 4 塊有沒有帶到；回傳格式壞掉，就看第 7 塊的格式要求。</p>
 <ol class="story-layers">
@@ -362,7 +372,7 @@
 <li><i>7</i><b>這一步的任務</b><span>要做什麼，以及 JSON 回傳格式</span></li>
 </ol>
 
-<h4 id="octave-p9"><span>09</span>辦公室的運行規則：誰先、誰後</h4>
+<h4 id="octave-p10"><span>10</span>辦公室的運行規則：誰先、誰後</h4>
 <p>辦公室會自己運作，劇情、聊天、鏡頭和大事件同時想用角色與畫面。我把規則整理成五層：你的操作永遠最優先；辦公室自己的事，大事件壓過劇情；鏡頭導播和聊天在旁邊獨立運行。</p>
 <div class="story-hier">
 <div class="story-hier-lane"><strong>依優先順序</strong>
@@ -396,7 +406,7 @@
 <tr><td>10</td><td>小聊天、日常活動</td><td>—</td><td>上面全部</td></tr>
 </tbody></table></div>
 
-<h4 id="octave-p10"><span>10</span>品質關卡與邏輯檢查</h4>
+<h4 id="octave-p11"><span>11</span>品質關卡與邏輯檢查</h4>
 <p>AI 回傳的內容先過格式檢查，所有呼叫再經過同一個總關卡。</p>
 <div class="story-table-wrap"><table class="story-table"><thead><tr><th>關卡</th><th>規則</th></tr></thead><tbody>
 <tr><td>格式檢查</td><td>方案最多 3 個；標題 24 字、說明 220 字、步驟 5 個、風險 2 個以內；缺少結論或方案就判定失敗，不顯示給使用者</td></tr>
