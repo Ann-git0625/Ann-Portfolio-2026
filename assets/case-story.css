@@ -589,3 +589,7 @@
 @media (prefers-reduced-motion: reduce) {
   .story-nav a, .story-actions :is(button, a), .story-pager button { transition: none; }
 }
+
+/* Octave: clear space after an image, table or diagram before the next text. */
+.story-case[data-case-key="octave"] .story-section :is(.story-figure, .story-table-wrap, .story-steps, .story-layers, .story-hier, .story-dayline, .story-flow, .story-chain, .story-post, .story-qa, .story-bars, .story-flowchart) + :is(p, ol, ul) { margin-top: 28px; }
+.story-case[data-case-key="octave"] .story-section .story-table-wrap + .story-figure { margin-top: 40px; }
