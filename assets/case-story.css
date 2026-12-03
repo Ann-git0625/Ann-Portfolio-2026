@@ -182,6 +182,15 @@
   background: var(--story-accent);
 }
 .story-nav a:focus-visible { outline: 2px solid #5f7351; outline-offset: 2px; border-radius: 4px; }
+/* 設計過程 subheadings: indented under their section, a short bar marks the one being read. */
+.story-nav { max-height: calc(100vh - 120px); overflow-y: auto; scrollbar-width: none; }
+.story-nav::-webkit-scrollbar { display: none; }
+.story-nav a.is-sub { padding: 4px 0 4px 34px; color: #8a9283; font-size: 13px; line-height: 1.5; }
+.story-nav a.is-sub:hover { color: var(--story-ink); }
+.story-nav a.is-sub[aria-current] { color: var(--story-accent-deep); font-weight: 700; }
+.story-nav a.is-sub[aria-current]::before { left: 22px; top: calc(50% - 7px); width: 2px; height: 14px; border-radius: 1px; }
+.story-nav a.is-sub + a:not(.is-sub) { margin-top: 4px; }
+.story-section h4[id] { scroll-margin-top: 96px; }
 
 .story-content { min-width: 0; max-width: 800px; }
 .story-section { padding-bottom: 76px; scroll-margin-top: 96px; }
@@ -531,6 +540,8 @@
     border-bottom: 1px solid var(--story-line);
   }
   .story-nav::-webkit-scrollbar { display: none; }
+  .story-nav { max-height: none; overflow-y: hidden; }
+  .story-nav a.is-sub { display: none; }
   .story-nav a { flex: none; padding: 4px 0 4px 16px; white-space: nowrap; }
   .story-nav a[aria-current]::before { left: 0; }
   .story-section { padding-bottom: 56px; scroll-margin-top: 130px; }
