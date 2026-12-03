@@ -104,7 +104,52 @@
       return;
     }
     const button = event.target.closest('[data-story-play]');
-    if (button) play(button);
+    if (button) { play(button); return; }
+    const image = event.target.closest(ZOOM_IMAGES);
+    if (image) zoom(image);
+  });
+
+  // Octave: click (or Enter) on an image opens the original in the site's image viewer;
+  // a click anywhere on the viewer, or Esc, closes it. The page itself never changes.
+  const ZOOM_IMAGES = '.story-case[data-case-key="octave"] :is(.story-figure, .story-hero-media) img';
+  const viewer = document.querySelector('#hanazono-lightbox');
+  const viewerImage = document.querySelector('#hanazono-lightbox-image');
+  function zoom(image) {
+    if (!viewer || !viewerImage || !window.PortfolioDialog) return;
+    viewer.classList.remove('is-board');
+    const board = viewer.querySelector('.board-preview');
+    if (board) { board.hidden = true; board.replaceChildren(); }
+    viewerImage.hidden = false;
+    viewerImage.src = image.currentSrc || image.src;
+    viewerImage.alt = image.alt;
+    viewer.setAttribute('aria-label', image.alt || '圖片放大檢視');
+    // Small screenshots are shown up to twice their size, never past the screen.
+    const w = image.naturalWidth, h = image.naturalHeight;
+    if (w && h) {
+      const maxW = innerWidth - Math.min(Math.max(32, innerWidth * 0.08), 96);
+      const maxH = innerHeight - Math.min(Math.max(88, innerWidth * 0.12), 128);
+      viewerImage.style.width = Math.round(w * Math.min(2, maxW / w, maxH / h)) + 'px';
+    }
+    viewer.addEventListener('close', () => {
+      viewerImage.style.width = '';
+      setTimeout(() => image.focus({ preventScroll: true }), 0);
+    }, { once: true });
+    window.PortfolioDialog.open(viewer);
+    viewer.scrollTop = 0;
+  }
+  function markZoomable() {
+    content.querySelectorAll(ZOOM_IMAGES).forEach(image => {
+      image.tabIndex = 0;
+      image.setAttribute('role', 'button');
+      image.setAttribute('aria-haspopup', 'dialog');
+    });
+  }
+  content.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    const image = event.target.closest(ZOOM_IMAGES);
+    if (!image) return;
+    event.preventDefault();
+    zoom(image);
   });
 
   // Previous / next case buttons in the toolbar, in the same order as the project cards.
@@ -139,7 +184,7 @@
     });
   }
 
-  new MutationObserver(() => { collect(); labelPager(); }).observe(content, { childList: true });
+  new MutationObserver(() => { collect(); labelPager(); markZoomable(); }).observe(content, { childList: true });
   dialog.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', schedule, { passive: true });
   dialog.addEventListener('close', () => {
@@ -148,4 +193,5 @@
     frame = 0;
   });
   collect();
+  markZoomable();
 })();
