@@ -235,17 +235,18 @@
 </ol>
 
 <h4 id="octave-p2"><span>02</span>AI multi-agent system 原理架構</h4>
-<p>動手之前，我先整理 multi-agent 的研究，再決定 Octave 的每個部分要對應哪個概念。專案背景的那張圖出自 Wu et al.（2023），說明 agent 怎麼自訂、怎麼用對話協作；下面兩張補上應用與結論：第一張同樣引用 Wu et al.（2023），第二張是同一份簡報的結論。</p>
-<figure class="story-figure is-pair"><img src="assets/images-octave-ref-patterns.webp" alt="multi-agent 的六種應用：解數學題、檢索增強對話、ALF Chat、多 agent 寫程式、動態群組對話、對話式下棋" width="2000" height="1085" loading="lazy"><img src="assets/images-octave-ref-concepts.webp" alt="Concluding Remarks：language agents 的推理、記憶、規劃，以及 multi-agent systems 的三個價值" width="2000" height="1118" loading="lazy"></figure>
+<p>動手之前，我先整理 multi-agent 的研究，再決定 Octave 的每個部分要對應哪個概念。我參考了三張圖：圖一、圖二出自 Wu et al.（2023），分別說明 agent 怎麼自訂、怎麼用對話協作，以及六種應用；圖三是同一份簡報的結論。</p>
 <p>我把三張圖拆成三組問題，逐一對到 Octave 的實作，並附上 App 裡的實例。</p>
-<p><b>1. agent 怎麼定義、怎麼對話（專案背景的那張圖）</b></p>
+<figure class="story-figure"><img src="assets/images-octave-ref-agents.webp" alt="Multi-Agent Coordination via Conversations（Wu et al., 2023）：自訂 agent，並以 joint chat、hierarchical chat 等對話模式協作" width="2000" height="1117" loading="lazy"></figure>
+<p><b>1. agent 怎麼定義、怎麼對話（圖一）</b></p>
 <div class="story-table-wrap"><table class="story-table is-map"><thead><tr><th>研究重點</th><th>Octave 的做法</th><th>實例</th></tr></thead><tbody>
 <tr><td>自訂 agent：背後可以是語言模型、真人或工具</td><td>八位分身都由 Claude 驅動，各有人設與專業 skill；你是會議裡的真人；需要連網的工作交給雲端排程</td><td>知識大補給：雲端每小時讀節目的 RSS、搜尋關鍵字，再照 skill 分工：Neo 蒐集、Tilda 篩選、Sienna 查核分類、Felix 修飾語句</td></tr>
 <tr><td>兩兩對談</td><td>私訊：你和一位分身一對一，分身之間也會互傳</td><td>私訊每 10–18 分鐘冒出一則；你可以「偷看」分身之間的私訊</td></tr>
 <tr><td>多人一起討論（joint chat）</td><td>辦公室群組：每個人都看得到全部訊息</td><td>群組每 2.5–5 分鐘有人說話，你也能加入</td></tr>
 <tr><td>由一位主導（hierarchical chat）</td><td>會議：主持人開場、指定誰回應誰，最後統整與拍板</td><td>預設由 Neo 主持，也可以改由任何一位分身擔任</td></tr>
 </tbody></table></div>
-<p><b>2. 別人怎麼應用（第一張：六種應用）</b></p>
+<figure class="story-figure"><img src="assets/images-octave-ref-patterns.webp" alt="multi-agent 的六種應用：解數學題、檢索增強對話、ALF Chat、多 agent 寫程式、動態群組對話、對話式下棋" width="2000" height="1085" loading="lazy"></figure>
+<p><b>2. 別人怎麼應用（圖二）</b></p>
 <div class="story-table-wrap"><table class="story-table is-map"><thead><tr><th>研究案例</th><th>關鍵設計</th><th>Octave 的做法與實例</th></tr></thead><tbody>
 <tr><td>解數學題：學生答不出來時，助理去問專家</td><td>缺資訊就找人</td><td>開會前，主持人先問你只有你知道的事，最多 3 題。示範會議裡，Neo 先問：「她希望你投入多少？時間、錢，還是兩個都要？」</td></tr>
 <tr><td>檢索增強對話：回答前先查資料</td><td>把相關資料帶進提示詞</td><td>每次發言都帶上最近 10 場會議的結論與投票，以及「分身們對你的了解」</td></tr>
@@ -254,7 +255,8 @@
 <tr><td>動態群組對話：管理者決定下一位發言者</td><td>控制發言順序</td><td>交叉討論時，主持人挑出觀點最衝突的組合，安排他們互相回應</td></tr>
 <tr><td>對話式下棋：棋盤檢查每一步是否合規</td><td>用規則驗證輸出</td><td>格式檢查：方案最多 3 個、標題 24 字內，缺少結論或方案就判定失敗，不顯示給你</td></tr>
 </tbody></table></div>
-<p><b>3. 一個 agent 需要什麼，多個 agent 帶來什麼（第二張：結論）</b></p>
+<figure class="story-figure"><img src="assets/images-octave-ref-concepts.webp" alt="Concluding Remarks：language agents 的推理、記憶、規劃，以及 multi-agent systems 的三個價值" width="2000" height="1118" loading="lazy"></figure>
+<p><b>3. 一個 agent 需要什麼，多個 agent 帶來什麼（圖三）</b></p>
 <div class="story-table-wrap"><table class="story-table is-map"><thead><tr><th>概念</th><th>Octave 的做法</th><th>實例</th></tr></thead><tbody>
 <tr><td>推理：先想再做，做完再修正</td><td>每位分身發言前先寫「內心」，再給立場、洞察、建議與風險</td><td>Nico 的內心：「……反方，就是我的工作。」</td></tr>
 <tr><td>記憶：和外部環境、過去的經驗互動</td><td>會議記憶、你的資料，以及辦公室當天發生的事</td><td>下一場會議會引用前 10 場的結論；不想被記得的事，可以按「不要記得」</td></tr>
