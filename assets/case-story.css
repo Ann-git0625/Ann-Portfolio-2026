@@ -596,9 +596,9 @@
 .story-case[data-case-key="octave"] .story-section .story-table-wrap + .story-figure.is-lead { margin-top: 56px; }
 .story-case[data-case-key="octave"] .story-section > :is(p, ol, ul, div, figure).is-group { margin-top: 44px; }
 .story-case[data-case-key="octave"] .story-section h4 { margin-top: 64px; }
-/* Octave: images open the original in the image viewer. */
-.story-case[data-case-key="octave"] :is(.story-figure, .story-hero-media) img { cursor: zoom-in; }
-.story-case[data-case-key="octave"] :is(.story-figure, .story-hero-media) img:focus-visible { outline: 2px solid var(--story-accent-deep); outline-offset: 3px; }
+/* Octave: story images (not the hero) open the original in the image viewer. */
+.story-case[data-case-key="octave"] .story-figure img { cursor: zoom-in; }
+.story-case[data-case-key="octave"] .story-figure img:focus-visible { outline: 2px solid var(--story-accent-deep); outline-offset: 3px; }
 /* Octave: full-height panel screenshots, three to a row and centred, so a short row stays in the middle (two to a row on phones). */
 .story-case[data-case-key="octave"] .story-figure.is-panels { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
 .story-case[data-case-key="octave"] .story-figure.is-panels > img { width: calc((100% - 36px) / 3); }

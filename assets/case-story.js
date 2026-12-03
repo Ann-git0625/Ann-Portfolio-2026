@@ -109,9 +109,9 @@
     if (image) zoom(image);
   });
 
-  // Octave: click (or Enter) on an image opens the original in the site's image viewer;
+  // Octave: click (or Enter) on a story image (not the hero) opens the original in the site's image viewer;
   // a click anywhere on the viewer, or Esc, closes it. The page itself never changes.
-  const ZOOM_IMAGES = '.story-case[data-case-key="octave"] :is(.story-figure, .story-hero-media) img';
+  const ZOOM_IMAGES = '.story-case[data-case-key="octave"] .story-figure img';
   const viewer = document.querySelector('#hanazono-lightbox');
   const viewerImage = document.querySelector('#hanazono-lightbox-image');
   function zoom(image) {
