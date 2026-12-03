@@ -249,6 +249,8 @@
 .story-figure.is-quad { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .story-figure.is-narrow > img { max-width: 520px; }
 .story-figure.is-phone > img { width: min(340px, 100%); }
+/* Four screens in one row (two per row on phones). */
+.story-figure.is-four { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 /* Two screens on top, three detail images below. */
 .story-figure.is-two-three { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .story-figure.is-two-three > img:nth-child(-n+2) { grid-column: span 3; width: min(340px, 100%); }
@@ -275,6 +277,7 @@
   vertical-align: top;
 }
 .story-table td:first-child { color: var(--story-ink); font-weight: 700; white-space: nowrap; }
+.story-table.is-map td:first-child { white-space: normal; width: 30%; }
 .story-table tr.is-chosen td { background: #eef2e6; }
 .story-table .story-tag {
   display: inline-block;
@@ -567,6 +570,7 @@
   .story-case .story-section > p.story-lead { font-size: 17px; }
   .story-figure.is-pair, .story-figure.is-quad, .story-figure.is-two-three { grid-template-columns: minmax(0, 1fr); }
   .story-figure.is-two-three > img { grid-column: auto !important; max-width: 340px; }
+  .story-figure.is-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .story-figure.is-pair > img:nth-child(3):last-child { width: 100%; }
   .story-figure { padding: 14px; }
   .story-case .story-section .story-qa > li { grid-template-columns: minmax(0, 1fr); }
