@@ -602,11 +602,14 @@
 /* Octave: full-height panel screenshots, three to a row and centred, so a short row stays in the middle (two to a row on phones). */
 .story-case[data-case-key="octave"] .story-figure.is-panels { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
 .story-case[data-case-key="octave"] .story-figure.is-panels > img { width: calc((100% - 36px) / 3); }
+/* Four full-height screens in one row (08 開場與導覽). */
+.story-case[data-case-key="octave"] .story-figure.is-panels.is-row4 > img { width: calc((100% - 54px) / 4); }
 /* Two panel screens centred on top at the same size, three details below. */
 .story-case[data-case-key="octave"] .story-figure.is-two-three > img:nth-child(1) { grid-column: 2 / span 2; width: 100%; }
 .story-case[data-case-key="octave"] .story-figure.is-two-three > img:nth-child(2) { grid-column: 4 / span 2; width: 100%; }
 @media (max-width: 600px) {
-  .story-case[data-case-key="octave"] .story-figure.is-panels > img { width: calc((100% - 18px) / 2); }
+  .story-case[data-case-key="octave"] .story-figure.is-panels > img,
+  .story-case[data-case-key="octave"] .story-figure.is-panels.is-row4 > img { width: calc((100% - 18px) / 2); }
   .story-case[data-case-key="octave"] .story-figure.is-two-three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .story-case[data-case-key="octave"] .story-figure.is-two-three > img:nth-child(-n+2) { max-width: none; }
   .story-case[data-case-key="octave"] .story-figure.is-two-three > img:nth-child(n+3) { grid-column: 1 / -1 !important; }
