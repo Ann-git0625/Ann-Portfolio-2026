@@ -6,6 +6,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const narrow = matchMedia('(max-width: 899px)');
   let sections = [];
+  let subs = [];
   let links = [];
   let frame = 0;
 
@@ -22,12 +23,15 @@
     let current = sections[0];
     sections.forEach(section => { if (section.getBoundingClientRect().top <= mark) current = section; });
     if (dialog.scrollTop + dialog.clientHeight >= dialog.scrollHeight - 2) current = sections[sections.length - 1];
+    // Within 設計過程, also mark the subheading being read.
+    let sub = null;
+    subs.forEach(heading => { if (current.contains(heading) && heading.getBoundingClientRect().top <= mark) sub = heading; });
     links.forEach(link => {
-      const active = link.hash === '#' + current.id;
+      const active = link.hash === '#' + current.id || (sub && link.hash === '#' + sub.id);
       if (active) {
         if (!link.hasAttribute('aria-current')) {
           link.setAttribute('aria-current', 'location');
-          if (narrow.matches) link.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+          if (narrow.matches && !link.classList.contains('is-sub')) link.scrollIntoView({ block: 'nearest', inline: 'nearest' });
         }
       } else link.removeAttribute('aria-current');
     });
@@ -37,6 +41,7 @@
   function collect() {
     const article = content.querySelector('.story-case');
     sections = article ? [...article.querySelectorAll('.story-section')] : [];
+    subs = article ? [...article.querySelectorAll('.story-section h4[id]')] : [];
     links = article ? [...article.querySelectorAll('.story-nav a')] : [];
     schedule();
   }
