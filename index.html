@@ -191,7 +191,7 @@
 <div class="story-hero-copy">
 <div class="story-title-row"><h2 id="dialog-title">Octave · AI 分身辦公室</h2><div class="story-actions"><button type="button" data-story-play="video" data-src="assets/videos-octave-promo.mp4" data-poster="assets/images-octave-poster-promo.webp" data-title="Octave 一分鐘介紹影片">▶ 一分鐘介紹</button><a href="https://claude.ai/artifact/93o5EHWSbXcWbZVt4CxKzD" target="_blank" rel="noopener">開啟線上版 ↗</a></div></div>
 <p>Octave AI 分身辦公室是｜MBTI × multi-agent｜的療癒型陪伴遊戲。八位 AI 分身對應 MBTI 的八個認知功能，平常在 3D 辦公室裡生活、聊天、演出小劇場；遇到要做決定的事，就一起開會、互相質疑、投票，收斂成結論與下一步。</p>
-<dl class="story-facts"><div><dt>我的角色</dt><dd>獨立開發：產品規劃、提示詞與會議流程、AI 輸出測試、介面與宣傳內容</dd></div><div><dt>專案類型</dt><dd>療癒型陪伴遊戲・MBTI × Multi-agent</dd></div><div><dt>成果</dt><dd>v1.041 上線，累計 41 次發布；完成內測與迭代規劃</dd></div></dl>
+<dl class="story-facts"><div><dt>我的角色</dt><dd>獨立開發：產品規劃、提示詞與會議流程、AI 輸出測試、介面與宣傳內容</dd></div><div><dt>專案類型</dt><dd>療癒型陪伴遊戲・MBTI × Multi-agent</dd></div><div><dt>成果</dt><dd>v1.043 上線，累計 43 次發布；完成內測與迭代規劃</dd></div></dl>
 </div>
 </header>
 <div class="story-body">
@@ -262,7 +262,7 @@
 <tr><td>代表不同專長</td><td>八個認知功能，各有會議職責與專業 skill</td><td>Tilda 拆解變數、Tessa 算成本與時程、Fiona 檢查價值</td></tr>
 <tr><td>平行處理</td><td>各自分析時，同時跑兩個 AI 呼叫，彼此看不到答案</td><td>第一輪的想法不會互相影響</td></tr>
 <tr><td>分散決策</td><td>主持人不能獨斷：每位分身投票並標示信心，反方至少發言一次</td><td>「Neo 投 A ●●●●○：先試再說，數字和心情會告訴我們答案！」</td></tr>
-<tr><td>保護隱私</td><td>紀錄存在玩家自己的瀏覽器，用自己的 Claude 額度</td><td>不需要 API key；要不要開雲端同步，由你決定</td></tr>
+<tr><td>保護隱私</td><td>紀錄只存在玩家自己的空間（瀏覽器或自己的雲端），用自己的 Claude 額度</td><td>不需要 API key；歡迎頁寫明「會議、聊天和記憶只存在你的雲端」</td></tr>
 </tbody></table></div>
 <p>整體來看，Octave 用的是「主持人帶領的階層式對話」：主持人掌握流程，但用各自分析、投票與反方把決策分散出去；記憶讓每場會議接得上前一場，品質關卡讓輸出可以被檢查。</p>
 
@@ -418,11 +418,13 @@
 <tr><td>篇章間隔重新整理後歸零</td><td>間隔存在瀏覽器，從上一章演完開始算</td><td>已修正</td></tr>
 <tr><td>新名字含原名時台詞不換名</td><td>為了避免無限替換，刻意跳過</td><td>維持現狀</td></tr>
 </tbody></table></div>
-<div class="story-stats"><div><b>8</b><span>位 AI 分身</span></div><div><b>4</b><span>種會議類型</span></div><div><b>10</b><span>級事件優先順序</span></div><div><b>8 / 10</b><span>項邏輯衝突已修正</span></div><div><b>41</b><span>次發布</span></div></div>
+<div class="story-stats"><div><b>8</b><span>位 AI 分身</span></div><div><b>4</b><span>種會議類型</span></div><div><b>10</b><span>級事件優先順序</span></div><div><b>8 / 10</b><span>項邏輯衝突已修正</span></div><div><b>43</b><span>次發布</span></div></div>
 </section>
 <section class="story-section" id="octave-s5"><h3>設計交付</h3>
 <p class="story-lead">交付的是一個可以直接使用的線上產品，以及把它推出去的內容。</p>
-<p>v1.041 在 Claude 上運行，玩家從歡迎頁一鍵建立自己的副本，用自己的帳號遊玩。上線後，我用直式短片搭配 Threads 貼文推廣，三支已發佈的影片分別負責介紹產品、示範會議與展示劇情。</p>
+<p>v1.043 在 Claude 上運行，玩家從歡迎頁一鍵建立自己的副本，用自己的帳號遊玩；不用登入也能先看示範會議，會議、聊天與記憶只存在玩家自己的雲端。</p>
+<figure class="story-figure"><img src="assets/images-octave-welcome.webp" alt="Octave 歡迎頁：登入 Claude、點左上角標題、Duplicate 建立副本三個步驟，以及不用登入也能先看示範會議" width="1200" height="856" loading="lazy"></figure>
+<p>上線後，我用直式短片搭配 Threads 貼文推廣，三支已發佈的影片分別負責介紹產品、示範會議與展示劇情。</p>
 <p>影片畫面都取自辦公室的實際運行，劇情篇章的內容完全由 AI 產生。貼文以 MBTI 話題切入，結尾留一個問題邀請留言，再導向建立自己的辦公室。劇情篇章會持續推出不同類型。</p>
 <div class="story-table-wrap"><table class="story-table is-videos"><thead><tr><th>影片</th><th>類型</th><th>內容</th><th>狀態</th></tr></thead><tbody>
 <tr><td>Octave 宣傳影片</td><td>產品介紹</td><td>八位分身是誰、辦公室裡會發生什麼、怎麼建立自己的副本</td><td>已發佈</td></tr>
