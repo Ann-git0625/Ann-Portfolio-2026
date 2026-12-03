@@ -590,6 +590,9 @@
   .story-nav a, .story-actions :is(button, a), .story-pager button { transition: none; }
 }
 
-/* Octave: clear space after an image, table or diagram before the next text. */
-.story-case[data-case-key="octave"] .story-section :is(.story-figure, .story-table-wrap, .story-steps, .story-layers, .story-hier, .story-dayline, .story-flow, .story-chain, .story-post, .story-qa, .story-bars, .story-flowchart) + :is(p, ol, ul) { margin-top: 28px; }
-.story-case[data-case-key="octave"] .story-section .story-table-wrap + .story-figure { margin-top: 40px; }
+/* Octave spacing: text sits close to the image or table it introduces; blocks are kept apart from the next text. */
+.story-case[data-case-key="octave"] .story-section :is(p, h4) + :is(.story-figure, .story-table-wrap, .story-steps, .story-layers, .story-hier, .story-dayline, .story-flow, .story-chain, .story-post, .story-qa, .story-bars, .story-stats, .story-flowchart) { margin-top: 12px; }
+.story-case[data-case-key="octave"] .story-section :is(.story-figure, .story-table-wrap, .story-steps, .story-layers, .story-hier, .story-dayline, .story-flow, .story-chain, .story-post, .story-qa, .story-bars, .story-stats, .story-flowchart) + :is(p, ol, ul) { margin-top: 44px; }
+.story-case[data-case-key="octave"] .story-section .story-figure.is-lead + p { margin-top: 14px; }
+.story-case[data-case-key="octave"] .story-section .story-table-wrap + .story-figure.is-lead { margin-top: 56px; }
+.story-case[data-case-key="octave"] .story-section h4 { margin-top: 64px; }
