@@ -596,3 +596,6 @@
 .story-case[data-case-key="octave"] .story-section .story-table-wrap + .story-figure.is-lead { margin-top: 56px; }
 .story-case[data-case-key="octave"] .story-section > :is(p, ol, ul, div, figure).is-group { margin-top: 44px; }
 .story-case[data-case-key="octave"] .story-section h4 { margin-top: 64px; }
+/* Octave: images open the original in the image viewer. */
+.story-case[data-case-key="octave"] :is(.story-figure, .story-hero-media) img { cursor: zoom-in; }
+.story-case[data-case-key="octave"] :is(.story-figure, .story-hero-media) img:focus-visible { outline: 2px solid var(--story-accent-deep); outline-offset: 3px; }
