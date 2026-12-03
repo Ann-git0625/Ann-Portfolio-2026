@@ -591,7 +591,7 @@
 }
 
 /* Octave spacing: text, image and explanation of one topic stay close (14px); a new topic (.is-group) starts 44px down; sub-sections 64px. */
-.story-case[data-case-key="octave"] .story-section :is(p, h4) + :is(.story-figure, .story-table-wrap, .story-steps, .story-layers, .story-hier, .story-dayline, .story-flow, .story-chain, .story-post, .story-qa, .story-bars, .story-stats, .story-flowchart) { margin-top: 12px; }
+.story-case[data-case-key="octave"] .story-section :is(p, h4, ol, ul) + :is(.story-figure, .story-table-wrap, .story-steps, .story-layers, .story-hier, .story-dayline, .story-flow, .story-chain, .story-post, .story-qa, .story-bars, .story-stats, .story-flowchart) { margin-top: 12px; }
 .story-case[data-case-key="octave"] .story-section :is(.story-figure, .story-table-wrap, .story-steps, .story-layers, .story-hier, .story-dayline, .story-flow, .story-chain, .story-post, .story-qa, .story-bars, .story-stats, .story-flowchart) + :is(p, ol, ul, div, figure) { margin-top: 14px; }
 .story-case[data-case-key="octave"] .story-section .story-table-wrap + .story-figure.is-lead { margin-top: 56px; }
 .story-case[data-case-key="octave"] .story-section > :is(p, ol, ul, div, figure).is-group { margin-top: 44px; }
@@ -599,3 +599,15 @@
 /* Octave: images open the original in the image viewer. */
 .story-case[data-case-key="octave"] :is(.story-figure, .story-hero-media) img { cursor: zoom-in; }
 .story-case[data-case-key="octave"] :is(.story-figure, .story-hero-media) img:focus-visible { outline: 2px solid var(--story-accent-deep); outline-offset: 3px; }
+/* Octave: full-height panel screenshots, three to a row and centred, so a short row stays in the middle (two to a row on phones). */
+.story-case[data-case-key="octave"] .story-figure.is-panels { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
+.story-case[data-case-key="octave"] .story-figure.is-panels > img { width: calc((100% - 36px) / 3); }
+/* Two panel screens centred on top at the same size, three details below. */
+.story-case[data-case-key="octave"] .story-figure.is-two-three > img:nth-child(1) { grid-column: 2 / span 2; width: 100%; }
+.story-case[data-case-key="octave"] .story-figure.is-two-three > img:nth-child(2) { grid-column: 4 / span 2; width: 100%; }
+@media (max-width: 600px) {
+  .story-case[data-case-key="octave"] .story-figure.is-panels > img { width: calc((100% - 18px) / 2); }
+  .story-case[data-case-key="octave"] .story-figure.is-two-three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .story-case[data-case-key="octave"] .story-figure.is-two-three > img:nth-child(-n+2) { max-width: none; }
+  .story-case[data-case-key="octave"] .story-figure.is-two-three > img:nth-child(n+3) { grid-column: 1 / -1 !important; }
+}

@@ -123,12 +123,12 @@
     viewerImage.src = image.currentSrc || image.src;
     viewerImage.alt = image.alt;
     viewer.setAttribute('aria-label', image.alt || '圖片放大檢視');
-    // Small screenshots are shown up to twice their size, never past the screen.
+    // Shown as large as the screen allows, but never past the image's own pixels, so it stays sharp.
     const w = image.naturalWidth, h = image.naturalHeight;
     if (w && h) {
       const maxW = innerWidth - Math.min(Math.max(32, innerWidth * 0.08), 96);
       const maxH = innerHeight - Math.min(Math.max(88, innerWidth * 0.12), 128);
-      viewerImage.style.width = Math.round(w * Math.min(2, maxW / w, maxH / h)) + 'px';
+      viewerImage.style.width = Math.round(w * Math.min(1, maxW / w, maxH / h)) + 'px';
     }
     viewer.addEventListener('close', () => {
       viewerImage.style.width = '';
