@@ -614,3 +614,8 @@
   .story-case[data-case-key="octave"] .story-figure.is-two-three > img:nth-child(-n+2) { max-width: none; }
   .story-case[data-case-key="octave"] .story-figure.is-two-three > img:nth-child(n+3) { grid-column: 1 / -1 !important; }
 }
+
+/* Octave 數據分析: source line under the key numbers; short cells of the data table stay on one line. */
+.story-case .story-section p.story-source { color: #8a9283; font-size: 13.5px; line-height: 1.6; }
+.story-case[data-case-key="octave"] .story-section .story-stats + p.story-source { margin-top: 10px; }
+.story-table.is-data td:is(:nth-child(1), :nth-child(2)) { white-space: nowrap; color: var(--story-ink); }
