@@ -48,3 +48,5 @@
   :is(#work, #research-work) .project-open .card-copy h3 { padding-right: 26px; }
   :is(#work, #research-work) .project-open .card-arrow > span { display: none; }
 }
+/* v16: the risk sheet cover starts at its left edge, so the title and first columns stay in view. */
+#research-work .project-open .card-visual > .project-preview-image[src*="risk-main"] { object-position: left top; }

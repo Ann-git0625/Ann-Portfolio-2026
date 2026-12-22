@@ -591,15 +591,15 @@
   .story-nav a, .story-actions :is(button, a), .story-pager button { transition: none; }
 }
 
-/* Octave spacing: text, image and explanation of one topic stay close (14px); a new topic (.is-group) starts 44px down; sub-sections 64px. */
-.story-case[data-case-key="octave"] .story-section :is(p, h4, ol, ul) + :is(.story-figure, .story-table-wrap, .story-steps, .story-layers, .story-hier, .story-dayline, .story-flow, .story-chain, .story-post, .story-qa, .story-bars, .story-stats, .story-flowchart) { margin-top: 12px; }
-.story-case[data-case-key="octave"] .story-section :is(.story-figure, .story-table-wrap, .story-steps, .story-layers, .story-hier, .story-dayline, .story-flow, .story-chain, .story-post, .story-qa, .story-bars, .story-stats, .story-flowchart) + :is(p, ol, ul, div, figure) { margin-top: 14px; }
-.story-case[data-case-key="octave"] .story-section .story-table-wrap + .story-figure.is-lead { margin-top: 56px; }
-.story-case[data-case-key="octave"] .story-section > :is(p, ol, ul, div, figure).is-group { margin-top: 44px; }
-.story-case[data-case-key="octave"] .story-section h4 { margin-top: 64px; }
-/* Octave: story images (not the hero) open the original in the image viewer. */
-.story-case[data-case-key="octave"] .story-figure img { cursor: zoom-in; }
-.story-case[data-case-key="octave"] .story-figure img:focus-visible { outline: 2px solid var(--story-accent-deep); outline-offset: 3px; }
+/* Case spacing (all six): text, image and explanation of one topic stay close (14px); a new topic (.is-group) starts 44px down; sub-sections 64px. */
+.story-case[data-case-key] .story-section :is(p, h4, ol, ul) + :is(.story-figure, .story-table-wrap, .story-steps, .story-layers, .story-hier, .story-dayline, .story-flow, .story-chain, .story-post, .story-qa, .story-bars, .story-stats, .story-flowchart) { margin-top: 12px; }
+.story-case[data-case-key] .story-section :is(.story-figure, .story-table-wrap, .story-steps, .story-layers, .story-hier, .story-dayline, .story-flow, .story-chain, .story-post, .story-qa, .story-bars, .story-stats, .story-flowchart) + :is(p, ol, ul, div, figure) { margin-top: 14px; }
+.story-case[data-case-key] .story-section .story-table-wrap + .story-figure.is-lead { margin-top: 56px; }
+.story-case[data-case-key] .story-section > :is(p, ol, ul, div, figure).is-group { margin-top: 44px; }
+.story-case[data-case-key] .story-section h4 { margin-top: 64px; }
+/* All cases: story images (not the hero) open the original in the image viewer. */
+.story-case[data-case-key] .story-figure img { cursor: zoom-in; }
+.story-case[data-case-key] .story-figure img:focus-visible { outline: 2px solid var(--story-accent-deep); outline-offset: 3px; }
 /* Octave: full-height panel screenshots, three to a row and centred, so a short row stays in the middle (two to a row on phones). */
 .story-case[data-case-key="octave"] .story-figure.is-panels { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
 .story-case[data-case-key="octave"] .story-figure.is-panels > img { width: calc((100% - 36px) / 3); }
@@ -659,7 +659,21 @@
   .story-table.is-test td:last-child::before { content: "學到的策略"; display: block; color: var(--story-accent-deep); font: 700 12.5px/1.6 var(--sans); }
 }
 /* Octave: a sub-heading right under the section title stays close to it. */
-.story-case[data-case-key="octave"] .story-section h3 + h4 { margin-top: 0; }
+.story-case[data-case-key] .story-section h3 + h4 { margin-top: 0; }
 /* Octave: the 系統 series shows its name first and what it covers in a lighter second part. */
 .story-case .story-section h4 { flex-wrap: wrap; row-gap: 2px; }
 .story-case .story-section h4 > small { color: var(--story-body); font: 400 15px/1.6 var(--sans); }
+/* Cases 2-6: figure sizes that keep each row even. */
+.story-figure.is-screen > img { max-width: 620px; }
+.story-figure.is-stack { gap: 14px; }
+.story-figure.is-mock { padding: 0; overflow: hidden; }
+.story-figure.is-practice { grid-template-columns: minmax(0, 1.733fr) minmax(0, 1.466fr); }
+.story-figure.is-cards { grid-template-columns: minmax(0, .819fr) minmax(0, 1.591fr); }
+.story-figure.is-pages.is-even > img { aspect-ratio: 1.2; object-fit: cover; object-position: center top; background: #fff; }
+@media (max-width: 600px) {
+  :is(.story-figure.is-cards, .story-figure.is-practice) { grid-template-columns: minmax(0, 1fr); }
+  /* Long sub-headings wrap beside their number instead of under it. */
+  .story-case .story-section h4 { display: block; word-break: keep-all; overflow-wrap: anywhere; }
+  .story-case .story-section h4 > span { margin-right: 10px; }
+  .story-case .story-section h4 > small { display: inline-block; margin-left: 10px; }
+}
