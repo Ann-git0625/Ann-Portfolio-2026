@@ -615,7 +615,45 @@
   .story-case[data-case-key="octave"] .story-figure.is-two-three > img:nth-child(n+3) { grid-column: 1 / -1 !important; }
 }
 
-/* Octave 數據分析: source line under the key numbers; short cells of the data table stay on one line. */
+/* Octave 數據分析: source line under the key numbers. */
 .story-case .story-section p.story-source { color: #8a9283; font-size: 13.5px; line-height: 1.6; }
 .story-case[data-case-key="octave"] .story-section .story-stats + p.story-source { margin-top: 10px; }
-.story-table.is-data td:is(:nth-child(1), :nth-child(2)) { white-space: nowrap; color: var(--story-ink); }
+
+/* Octave 數據分析: six key numbers in even rows; cumulative-views line chart with a day-by-day readout on hover. */
+.story-stats.is-six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.story-case[data-case-key="octave"] .story-section .story-linechart + p.story-source { margin-top: 10px; }
+.story-linechart { container-type: inline-size; margin: 20px 0 10px; padding: 14px 16px 10px; border: 1px solid var(--story-line); border-radius: 12px; background: var(--story-paper); }
+.story-case[data-case-key="octave"] .story-section p + .story-linechart { margin-top: 12px; }
+.story-linechart > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.story-linechart > svg.is-tall { display: none; }
+@container (max-width: 560px) {
+  .story-linechart > svg.is-wide { display: none; }
+  .story-linechart > svg.is-tall { display: block; }
+}
+.story-linechart path { fill: none; }
+.story-linechart .lc-grid { stroke: #283a3218; }
+.story-linechart .lc-base { stroke: #283a3240; }
+.story-linechart .lc-area { fill: var(--story-accent-deep); opacity: .1; }
+.story-linechart .lc-line { stroke: var(--story-accent-deep); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.story-linechart .lc-ref { stroke: #6d7666; stroke-width: 1.5; stroke-dasharray: 6 4; }
+.story-linechart .lc-dot { fill: var(--story-accent-deep); stroke: var(--story-paper); stroke-width: 2; }
+.story-linechart text { fill: var(--story-body); font: 400 13px var(--sans); dominant-baseline: central; }
+.story-linechart .lc-tick { fill: #6d7666; font-size: 12.5px; }
+.story-linechart .lc-num { fill: var(--story-ink); font-weight: 700; font-size: 15px; }
+.story-linechart .lc-day > :not(.lc-hit) { opacity: 0; pointer-events: none; }
+.story-linechart .lc-day:hover > :not(.lc-hit) { opacity: 1; }
+.story-linechart .lc-hit { fill: transparent; }
+.story-linechart .lc-hair { stroke: #283a3255; }
+.story-linechart .lc-tip { fill: var(--story-ink); }
+.story-linechart .lc-tip-text, .story-linechart .lc-tip-text .lc-num { fill: #f7f5ee; font-size: 13px; }
+@media (max-width: 600px) {
+  .story-stats.is-six { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* 社群實測: question, data and takeaway stacked, so the takeaway is never off-screen. */
+  .story-table.is-test { min-width: 0; }
+  .story-table.is-test thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .story-table.is-test :is(tbody, tr, td) { display: block; }
+  .story-table.is-test tr + tr { border-top: 1px solid var(--story-line); }
+  .story-table.is-test td { padding: 0 16px 12px; border-top: 0; }
+  .story-table.is-test td:first-child { padding: 12px 16px 6px; }
+  .story-table.is-test td:last-child::before { content: "學到的策略"; display: block; color: var(--story-accent-deep); font: 700 12.5px/1.6 var(--sans); }
+}
