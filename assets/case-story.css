@@ -354,6 +354,7 @@
 .story-flow > li > p { margin: 0 !important; font-size: 14px !important; line-height: 1.8 !important; }
 .story-chain { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; margin: 18px 0 10px; padding: 0; list-style: none; }
 .story-chain > li {
+  position: relative;
   margin: 0 !important;
   padding: 6px 14px;
   border: 1px solid #c4ccb7;
@@ -362,7 +363,7 @@
   color: var(--story-ink) !important;
   font: 500 14px/1.6 var(--sans) !important;
 }
-.story-chain > li:not(:last-child)::after { content: "→"; margin: 0 -14px 0 14px; padding-left: 6px; color: var(--story-accent); }
+.story-chain > li:not(:last-child)::after { content: "→"; position: absolute; top: 50%; left: 100%; width: 24px; color: var(--story-accent); line-height: 1; text-align: center; transform: translateY(-50%); }
 .story-chain > li:not(:last-child) { margin-right: 18px !important; }
 
 /* 7. Layered stack (prompt anatomy, priority layers). */
