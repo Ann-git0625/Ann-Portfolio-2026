@@ -660,3 +660,6 @@
 }
 /* Octave: a sub-heading right under the section title stays close to it. */
 .story-case[data-case-key="octave"] .story-section h3 + h4 { margin-top: 0; }
+/* Octave: the 系統 series shows its name first and what it covers in a lighter second part. */
+.story-case .story-section h4 { flex-wrap: wrap; row-gap: 2px; }
+.story-case .story-section h4 > small { color: var(--story-body); font: 400 15px/1.6 var(--sans); }
