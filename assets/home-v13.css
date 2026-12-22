@@ -50,3 +50,11 @@
 }
 /* v16: the risk sheet cover starts at its left edge, so the title and first columns stay in view. */
 #research-work .project-open .card-visual > .project-preview-image[src*="risk-main"] { object-position: left top; }
+/* v18: four system projects stay in one row on desktop; two per row on small laptops. */
+@media (min-width: 1001px) {
+  #research-work.collection .collection-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; row-gap: 40px; }
+}
+@media (min-width: 1200px) {
+  #research-work.collection .collection-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 22px; }
+  #research-work .project-open .card-copy h3 { font-size: 20px; line-height: 1.8; }
+}
