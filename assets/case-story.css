@@ -658,3 +658,5 @@
   .story-table.is-test td:first-child { padding: 12px 16px 6px; }
   .story-table.is-test td:last-child::before { content: "學到的策略"; display: block; color: var(--story-accent-deep); font: 700 12.5px/1.6 var(--sans); }
 }
+/* Octave: a sub-heading right under the section title stays close to it. */
+.story-case[data-case-key="octave"] .story-section h3 + h4 { margin-top: 0; }

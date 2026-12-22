@@ -1,0 +1,7 @@
+/* v13: one result line per project card. */
+:is(#work, #research-work) .project-open .card-copy .card-result {
+  margin: 8px 0 14px;
+  font: 400 15px/1.75 var(--sans);
+  color: #55634f;
+  text-wrap: pretty;
+}
