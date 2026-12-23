@@ -54,7 +54,7 @@ function build(){
 function open(from){
   if(!d)build();
   const tall=innerWidth<innerHeight,n=tall?'mobile':'desktop';
-  if(v.dataset.kind!==n){v.dataset.kind=n;v.poster=poster(n);v.src=`assets/videos-ann-intro-${n}.mp4?v=3.00`}
+  if(v.dataset.kind!==n){v.dataset.kind=n;v.poster=poster(n);v.src=`assets/videos-ann-intro-${n}.mp4?v=4.00`}
   else if(v.ended)v.currentTime=0;
   d.classList.toggle('is-tall',tall);d.showModal();v.play().catch(()=>{});
   if(stage){stage.remove();stage=null}
