@@ -7,21 +7,30 @@
 .film-open:focus-visible{outline:2px solid #ffc400;outline-offset:4px}
 .hero-studio .hero-copy{z-index:3;pointer-events:none}
 .hero-studio .film-open{position:relative;pointer-events:auto}
-/* 第一次來：大播放鍵放在線條雕塑中央；看過或跳過後，縮回標題下方 */
-.film-stage{position:absolute;inset:0 0 56px;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
-.film-stage>*{pointer-events:auto}
-.film-stage:before{content:"";position:absolute;left:50%;top:50%;width:380px;height:340px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,#1c2f27d9 30%,#1c2f2700);pointer-events:none}
-.hero-studio .film-stage .film-open{flex-direction:column;gap:32px;margin:0;padding:16px 16px 6px;border:0;border-radius:24px;background:none;font-size:20px}
-.film-stage .film-open i{width:108px;height:108px;box-shadow:0 0 0 14px #ffc40026,0 0 0 30px #ffc40012}
-.film-stage .film-open svg{width:40px;height:40px;margin-left:8px}
-.film-stage .film-open:hover i{transform:scale(1.06)}
-.film-pass{position:relative;padding:10px 16px;color:#d6e0c5;font:400 14px/1.4 'Ann Sans','Ann Sans Web','Microsoft JhengHei',sans-serif;letter-spacing:.04em;text-decoration:none}
-.film-pass:hover{color:#ffc400}
-.film-pass:focus-visible{outline:2px solid #ffc400;border-radius:8px}
-.has-film-stage .sculpture-frame>path{opacity:0}
-@media (max-width:780px){.film-stage:before{width:250px;height:230px}.hero-studio .film-stage .film-open{gap:23px;padding:12px 12px 4px;font-size:16px}.film-stage .film-open i{width:80px;height:80px;box-shadow:0 0 0 10px #ffc40026,0 0 0 21px #ffc40012}.film-stage .film-open svg{width:30px;height:30px;margin-left:6px}.film-pass{padding:8px 14px 12px;font-size:13px}}
+/* 第一次來：影片視窗先開在線條雕塑的位置，不擋名字、選單和標題，頁面照樣能捲動 */
+.film-stage{position:absolute;inset:0 0 58px;z-index:3;display:grid;place-items:center;pointer-events:none;container-type:size}
+.film-card{position:relative;width:min(835px,58vw);width:min(835px,58vw,100cqh*16/9);aspect-ratio:16/9;border-radius:16px;box-shadow:0 0 0 1px #d6e0c533,0 30px 90px #000a;pointer-events:auto;animation:film-card-in .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes film-card-in{from{opacity:0;transform:translateY(18px) scale(.97)}}
+.film-play{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:inherit;overflow:hidden;background:#192924;cursor:pointer}
+.film-play img{display:block;width:100%;height:100%;object-fit:cover}
+/* 播放鍵疊在封面問號的黃點上 */
+.film-play i{position:absolute;left:72.89%;top:83.29%;display:grid;place-items:center;width:9.8%;aspect-ratio:1;border-radius:50%;background:#ffc400;box-shadow:0 0 0 11px #ffc40033;transform:translate(-50%,-50%);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.film-play svg{width:38%;margin-left:8%;fill:#192924}
+.film-play:hover i{transform:translate(-50%,-50%) scale(1.1)}
+.film-play:focus-visible{outline:3px solid #ffc400;outline-offset:4px}
+.film-dismiss{position:absolute;right:12px;top:12px;width:40px;height:40px;padding:0;border:1px solid #d6e0c54d;border-radius:50%;background:#192924cc;color:#f6f2e9;font:400 22px/1 'Ann Sans','Ann Sans Web','Microsoft JhengHei',sans-serif;cursor:pointer}
+.film-dismiss:before{content:"";position:absolute;inset:-7px}
+.film-dismiss:hover,.film-dismiss:focus-visible{border-color:#ffc400;color:#ffc400}
+@media (min-width:781px) and (max-width:1180px){.film-card{width:50vw;width:min(50vw,100cqh*16/9)}}
+@media (min-width:781px) and (max-width:900px){.film-card{width:45vw;width:min(45vw,100cqh*16/9)}}
+@media (orientation:portrait){.film-card{width:min(38vw,340px);width:min(42vw,340px,100cqh*9/16);aspect-ratio:9/16}.film-play i{left:49.95%;top:75.34%;width:27%;box-shadow:0 0 0 8px #ffc40033}}
+@media (max-width:780px){.film-stage{inset:4px 0 68px}.film-dismiss{right:7px;top:7px;width:32px;height:32px;font-size:18px}}
+@media (max-width:780px) and (orientation:portrait){.film-dismiss{right:-11px;top:-9px;background:#192924}.film-card{width:52vw;width:min(56vw,100cqh*9/16)}}
+@media (prefers-reduced-motion:reduce){.film-card{animation:none}.film-play i{transition:none}}
 .film-dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:#f6f2e9;overflow:hidden}
 .film-dialog::backdrop{background:#0d1714ed}
+@keyframes film-dim{from{opacity:0}}
+.film-dialog[open]::backdrop{animation:film-dim .4s}
 .film-dialog[open]{display:grid;place-items:center}
 .film-frame{position:relative;width:min(1240px,90vw,calc((100dvh - 130px)*16/9));aspect-ratio:16/9}
 .film-frame video{display:block;width:100%;height:100%;border-radius:14px;background:#192924;box-shadow:0 30px 90px #0008}
@@ -36,5 +45,5 @@
 .film-dialog.is-tall .film-close{top:14px;right:14px}
 .film-dialog.is-tall .film-next{left:8.3%;top:70.1%;width:74.1%;height:6.5%}
 @media (min-width:781px) and (max-width:1100px){.film-open{background:#192924d9}}
-@media (max-width:780px){.hero.hero-studio .hero-foot[data-film]{display:flex!important;justify-content:center!important;height:auto!important;min-height:0;margin:22px 0 0!important;padding:0 0 26px!important;border:0}.hero.hero-studio .hero-foot .film-open{margin:0}}
+@media (max-width:780px){.hero.hero-studio .hero-foot{display:flex!important;justify-content:center!important;height:auto!important;min-height:0;margin:22px 0 0!important;padding:0 0 26px!important;border:0}.hero.hero-studio .hero-foot .film-open{margin:0}}
 .film-dialog.is-tall::backdrop{background:#0d1714}
