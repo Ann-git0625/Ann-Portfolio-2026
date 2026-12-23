@@ -1,4 +1,4 @@
-/* 42 秒介紹影片：首頁按鈕與播放視窗 */
+/* 1 分鐘介紹影片：首頁按鈕與播放視窗 */
 .film-open{display:inline-flex;align-items:center;gap:14px;margin-top:34px;padding:7px 24px 7px 7px;border:1px solid #d6e0c53d;border-radius:999px;background:#19292480;color:#f6f2e9;font:700 15px/1.4 'Ann Sans','Ann Sans Web','Microsoft JhengHei',sans-serif;letter-spacing:.04em;cursor:pointer;white-space:nowrap;transition:border-color .25s,background .25s}
 .film-open i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#ffc400;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
 .film-open svg{width:16px;height:16px;margin-left:3px;fill:#192924}
