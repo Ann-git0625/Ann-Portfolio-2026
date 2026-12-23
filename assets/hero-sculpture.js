@@ -30,7 +30,7 @@ l<t;
 l++){const u=e[l],g=e[l+1];
 s+=`Q${u.x.toFixed(2)},${u.y.toFixed(2)} ${((u.x+g.x)/2).toFixed(2)},${((u.y+g.y)/2).toFixed(2)}`}return`${s}L${e[t].x.toFixed(2)},${e[t].y.toFixed(2)}`}const xe=Array.from({length:4},(e,t)=>Math.floor(F/2)+t*F).map((e,t)=>{const s=T("g",{"data-thread-light":t},w);
 return T("circle",{r:"9",fill:"url(#node-glow)"},s),T("circle",{r:"1.6",fill:heroAccent},s),{strand:e,group:s}}),de=T("circle",{cx:"220",cy:"195",r:"0",fill:"none",stroke:heroAccent,"stroke-width":".7",opacity:"0"},w);
-let D=0,J=-.24,Z=.12,O=0,G=V[0].map(e=>e.map(t=>t.map(s=>s*.92))),Me=G,Q=o.matches?1:0;
+let D=0,J=-.24,Z=.12,O=0,G=V[0].map((e,s)=>e.map((t,u)=>{const g=u/k,d=s/(b-1),L=(g-.5)*470;return[L,(d-.5)*150+Math.sin(g*f*.9+d*2.8)*95+L*-.3,Math.sin(g*f+d*4)*42]})),Me=G,Q=o.matches?1:0;
 o.matches&&(G=V[0]);
 // A separate ambient clock preserves the visitor's manual rotation.
 let motionPaused=o.matches,ambientTime=0;
@@ -42,7 +42,7 @@ document.addEventListener('keydown', e => {
   if (!e.ctrlKey && !e.metaKey && !e.altKey) n.removeAttribute('data-pointer-focus');
 }, true);
 motionButton?.addEventListener('click',()=>{motionPaused=!motionPaused;syncMotionButton();I();});
-let re=0,B=o.matches?0:.6,ne=0,se=0,ee=0,he=!0,$=null,we=1050;
+let re=0,B=o.matches?0:.6,ne=0,se=0,ee=0,he=!0,$=null,we=1500;
 const A={x:220,y:195,targetX:220,targetY:195,strength:0,active:!1};
 let ue=1,fe=0,pe=1,me=0,ge=1;
 function $e(e,t,s){let[l,u,g]=e;
@@ -113,7 +113,7 @@ if(!motionPaused&&!o.matches){ambientTime+=t*.0007;re+=t*.00038;}
 const s=o.matches?1:1-Math.exp(-t/140),l=!motionPaused&&(A.active||$)?1:0;
 if(B+=((o.matches?0:l)-B)*(o.matches?1:1-Math.exp(-t/550)),B<.003&&(B=0),A.x+=(A.targetX-A.x)*s,A.y+=(A.targetY-A.y)*s,A.strength+=((A.active&&!$&&!o.matches&&!motionPaused?1:0)-A.strength)*s,A.strength<.003&&(A.strength=0),o.matches||(motionPaused||(re+=t*5e-4*Math.max(B,Q<1?.5:0)),$||(J+=O*t/16,O*=Math.exp(-t/180),Math.abs(O)<1e-4&&(O=0)),ne=Math.max(0,ne-t/850)),Q<1){Q=o.matches?1:Math.min(1,Q+t/we);
 const g=ae(Q);
-G=Me.map((d,p)=>d.map((E,S)=>E.map((M,L)=>M+(R[D][p][S][L]-M)*g))),Q===1&&(G=R[D])}ve();
+G=Me.map((d,p)=>d.map((E,S)=>E.map((M,L)=>M+(R[D][p][S][L]-M)*g))),Q===1&&(G=R[D],we=1050)}ve();
 const u=(!motionPaused&&!o.matches)||Q<1||B>0||A.strength>0||O||ne>0;
 !o.matches&&u?I():ee=0}function I(){!se&&(he||x)&&!document.hidden&&!projectDialog?.open&&(se=requestAnimationFrame(je))}function Ie(e=220,t=195){o.matches||(B=1,ne=1,de.setAttribute("cx",String(e)),de.setAttribute("cy",String(t)))}function ye(e,t){e=(e+c.length)%c.length,e!==D&&(Me=G,D=e,Q=o.matches?1:0,o.matches&&(G=R[D])),r.dataset.stage=c[D].dataset.stage,c.forEach((s,l)=>s.setAttribute("aria-pressed",String(l===D))),O=0,Ie(t?.x,t?.y),I()}function Se(e){const t=a.getScreenCTM();
 if(!t)return{x:220,y:195};
