@@ -7,7 +7,7 @@
 .film-open:focus-visible{outline:2px solid #ffc400;outline-offset:4px}
 .hero-studio .hero-copy{z-index:3;pointer-events:none}
 .hero-studio .film-open{position:relative;pointer-events:auto}
-/* 第一次來：影片視窗先開在線條雕塑的位置，不擋名字、選單和標題，頁面照樣能捲動 */
+/* 影片視窗先開在線條雕塑的位置，不擋名字、選單和標題，頁面照樣能捲動 */
 .film-stage{position:absolute;inset:0 0 58px;z-index:3;display:grid;place-items:center;pointer-events:none;container-type:size}
 .film-card{position:relative;width:min(835px,58vw);width:min(835px,58vw,100cqh*16/9);aspect-ratio:16/9;border-radius:16px;box-shadow:0 0 0 1px #d6e0c533,0 30px 90px #000a;pointer-events:auto;animation:film-card-in .7s cubic-bezier(.2,.8,.2,1) both}
 @keyframes film-card-in{from{opacity:0;transform:translateY(18px) scale(.97)}}
