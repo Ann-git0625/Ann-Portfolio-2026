@@ -34,16 +34,18 @@
 .film-dialog[open]{display:grid;place-items:center}
 .film-frame{position:relative;width:min(1240px,90vw,calc((100dvh - 130px)*16/9));aspect-ratio:16/9}
 .film-frame video{display:block;width:100%;height:100%;border-radius:14px;background:#192924;box-shadow:0 30px 90px #0008}
+.film-frame video:focus,.film-frame video:focus-visible{outline:none}
 .film-close{position:absolute;right:0;top:-56px;min-height:44px;padding:0 20px;border:1px solid #d6e0c54d;border-radius:999px;background:#192924cc;color:#f6f2e9;font:700 14px/1.4 'Ann Sans','Ann Sans Web','Microsoft JhengHei',sans-serif;letter-spacing:.04em;white-space:nowrap;cursor:pointer;z-index:2}
 .film-close:hover,.film-close:focus-visible{border-color:#ffc400;color:#ffc400}
 /* 影片最後的「往下看作品」是畫面，蓋一個真的連結讓它可以點 */
-.film-next{position:absolute;left:6.8%;top:68.7%;width:31.2%;height:11.5%;border-radius:999px}
+.film-next{position:absolute;left:6.8%;top:71.5%;width:31.2%;height:11.5%;border-radius:999px}
 .film-next[hidden]{display:none}
 .film-next:focus-visible{outline:3px solid #192924;outline-offset:4px}
 .film-dialog.is-tall .film-frame{width:min(100vw,calc(100dvh*9/16));aspect-ratio:9/16}
 .film-dialog.is-tall .film-frame video{border-radius:0;box-shadow:none}
-.film-dialog.is-tall .film-close{top:14px;right:14px}
-.film-dialog.is-tall .film-next{left:8.3%;top:70.1%;width:74.1%;height:6.5%}
+/* 貼齊螢幕頂端：影片上方有空白時，就不會蓋到影片內容 */
+.film-dialog.is-tall .film-close{top:calc(8px - max(0px,(100dvh - 100vw*16/9)/2));right:12px;min-height:40px;padding:0 18px}
+.film-dialog.is-tall .film-next{left:8.3%;top:71.45%;width:74.1%;height:6.5%}
 @media (min-width:781px) and (max-width:1100px){.film-open{background:#192924d9}}
 @media (max-width:780px){.hero.hero-studio .hero-foot{display:flex!important;justify-content:center!important;height:auto!important;min-height:0;margin:22px 0 0!important;padding:0 0 26px!important;border:0}.hero.hero-studio .hero-foot .film-open{margin:0}}
 .film-dialog.is-tall::backdrop{background:#0d1714}
