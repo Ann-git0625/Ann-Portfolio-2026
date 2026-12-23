@@ -15,8 +15,7 @@
     learning: {
       name: '學習路徑與團隊知識架構', cover: '文件總覽',
       images: [
-        { label: '案件流程', src: 'assets/images-knowledge-EXP.avif', alt: '樣品屋案件：沿著知識架構找到每一步的工作流程' },
-        { label: '知識分類', src: 'assets/images-learning-onboarding-guide-06-knowledge-archive.avif', alt: 'UE 團隊知識分類與工作知識清單' }
+        { label: '案件流程', src: 'assets/images-knowledge-EXP.avif', alt: '樣品屋案件：沿著知識架構找到每一步的工作流程' }
       ]
     }
   };
